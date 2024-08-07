@@ -25,6 +25,29 @@ aws s3 ls s3://itoi-test-search-kendra/awsdoc/ --recursive
 2024-08-08 06:05:06    4656587 awsdoc/VPC.pdf
 ```
 
+S3のバケットポリシーを変更して、kendraからのsyncを許可する。
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::548124684278:role/service-role/AmazonKendra-sample-s3-role-ed2fce2f-68be-4405-9610-331e6f366f5c"
+            },
+            "Action": [
+                "s3:GetObject",
+                "s3:ListBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::itoi-test-search-kendra",
+                "arn:aws:s3:::itoi-test-search-kendra/*"
+            ]
+        }
+    ]
+}
+```
+
 ## 検索周り
 
 マネジメントコンソールで検索するにはこの画面を開く  
