@@ -1,7 +1,29 @@
 ## マネジメントコンソールでの操作方法
 
-Step 2. Add data sourcesまで実行すれば良さそう。  
+Step 2. Add data sourcesまで実行すれば良さそう。基本的には下記に従って準備をする。  
 https://aws.amazon.com/jp/builders-flash/202302/kendra-search-system/
+
+検索対象のS3の作成  
+```
+aws s3 mb s3://itoi-test-search-kendra
+wget https://docs.aws.amazon.com/ja_jp/amazondynamodb/latest/developerguide/dynamodb-dg.pdf -O DynamoDB.pdf
+wget https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/lambda-dg.pdf -O Lambda.pdf
+wget https://docs.aws.amazon.com/ja_jp/vpc/latest/userguide/vpc-ug.pdf -O VPC.pdf
+wget https://docs.aws.amazon.com/ja_jp/kendra/latest/dg/kendra-dg.pdf -O Kendra.pdf
+wget https://docs.aws.amazon.com/ja_jp/Route53/latest/DeveloperGuide/route53-dg.pdf -O Route53.pdf
+aws s3 cp . s3://itoi-test-search-kendra/awsdoc/ --recursive
+cd .. && rm -rf awsdoc
+```
+
+アップされたドキュメントの確認
+```
+aws s3 ls s3://itoi-test-search-kendra/awsdoc/ --recursive
+2024-08-08 06:05:06   35883687 awsdoc/DynamoDB.pdf
+2024-08-08 06:05:06    8906810 awsdoc/Kendra.pdf
+2024-08-08 06:05:06   21465801 awsdoc/Lambda.pdf
+2024-08-08 06:05:06    9515351 awsdoc/Route53.pdf
+2024-08-08 06:05:06    4656587 awsdoc/VPC.pdf
+```
 
 ## 検索周り
 
