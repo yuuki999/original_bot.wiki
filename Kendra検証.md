@@ -93,18 +93,24 @@ https://us-east-2.console.aws.amazon.com/kendra/home?region=us-east-2#indexes/bd
 下記で検索対象先のS3を確認することが可能「Data source bucket」  
 https://us-east-2.console.aws.amazon.com/kendra/home?region=us-east-2#indexes/bd79eb37-55f9-443e-af0b-fb4f2c85fc51/datasources/details/f7516854-ebe4-4e9c-92ad-7d6b7a9b2486
 
-バケットの存在確認
+CLIで検索する、デフォルトだとus設定なのでjaにする。
 ```
-aws s3 ls s3://amazon-kendra-sample-docs-us-east-2
-
-kendraからS3を作成すると、kendra管理のS3が作成されAccessPointAliasがfalseでコンソールから見れない状態になっている。
-{
-    "BucketRegion": "us-east-2",
-    "AccessPointAlias": false
-}
+aws kendra query \
+    --index-id 886888c9-68bb-492d-8c38-232300ea2042 \
+    --query-text "IPアドレス" \
+    --attribute-filter '{ 
+        "AndAllFilters": [
+            {
+                "EqualsTo": {
+                    "Key": "_language_code",
+                    "Value": {
+                        "StringValue": "ja"
+                    }
+                }
+            }
+        ]
+    }'
 ```
-
-
 
 
 ## FAQ
