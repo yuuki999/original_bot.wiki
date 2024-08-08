@@ -50,6 +50,41 @@ S3のバケットポリシーを変更して、kendraからのsyncを許可す�
 
 そのあと、kendraの設定画面で、検索対象のS3を変更し、再度syncする。
 
+### トラブルシューティング
+
+これでも期待通りの検索結果が得られない場合は設定を確認する。
+
+kendraの検索対象のS3を確認
+```
+aws kendra list-data-sources --index-id <index_id>
+```
+
+検索対象のS3の詳細情報を確認する。
+```
+aws kendra describe-data-source --index-id 886888c9-68bb-492d-8c38-232300ea2042 --id 6057b52b-15dc-41da-8327-bbad6afca451
+
+下記を確認すると良い
+Configuration > BucketName // バケット名があっているか
+Configuration > InclusionPrefixes // 検索対象のプレフィックス
+Status // ACTIVEかどうか
+LanguageCode // 期待通りの言語化、日本語ならja設定
+```
+
+検索対象のS3にデータが入っているか
+```
+aws s3 ls s3://itoi-test-search-kendra/<プレフィックス>/ --recursive
+```
+
+同期のログを確認し、失敗していないか確認する。
+```
+aws kendra list-data-source-sync-jobs --index-id <index_id> --id <S3ID>
+```
+
+再同期してみる
+```
+aws kendra start-data-source-sync-job --index-id <index_id> --id <S3ID>
+```
+
 ## 検索周り
 
 マネジメントコンソールで検索するにはこの画面を開く  
