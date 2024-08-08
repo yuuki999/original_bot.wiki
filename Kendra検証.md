@@ -112,6 +112,10 @@ aws kendra query \
     }'
 ```
 
+## TODO
+
+ファセット検索がしたい
+
 
 ## FAQ
 ### Kendraの設定項目、AWS IAM Identity CenterディレクトリからIDを確認する とは？
